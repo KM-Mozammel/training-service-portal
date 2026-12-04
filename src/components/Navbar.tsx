@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useSitePreferences } from "@/components/SitePreferencesProvider";
 import TranslatedText from "@/components/TranslatedText";
 
@@ -8,92 +9,237 @@ interface NavbarProps {
   brandName: string;
 }
 
+const navigationLinks = [
+  { href: "/", bn: "হোম", en: "Home" },
+  { href: "/courses", bn: "কোর্স ও সার্ভিস", en: "Courses & Services" },
+  { href: "/about", bn: "আমাদের সম্পর্কে", en: "About Us" },
+  { href: "/inquiry", bn: "ভর্তি / ইনকোয়ারি", en: "Admission / Inquiry" },
+  { href: "/contact", bn: "যোগাযোগ", en: "Contact" },
+];
+
 export default function Navbar({ brandName }: NavbarProps) {
   const { language, setLanguage, theme, setTheme } = useSitePreferences();
   const isEnglish = language === "en";
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const closeMenuOnScrollGesture = () => setIsMobileMenuOpen(false);
+
+    window.addEventListener("wheel", closeMenuOnScrollGesture, {
+      passive: true,
+    });
+    window.addEventListener("touchmove", closeMenuOnScrollGesture, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("wheel", closeMenuOnScrollGesture);
+      window.removeEventListener("touchmove", closeMenuOnScrollGesture);
+    };
+  }, [isMobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3.5 md:flex md:justify-between">
-        <Link href="/" className="text-base font-bold text-gray-900 sm:text-lg">
-          {brandName}
-        </Link>
-
-        <nav className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-gray-700 sm:text-sm md:order-2 md:flex-1 md:justify-center md:gap-5">
-          <Link href="/" className="hover:text-blue-600">
-            <TranslatedText bn="হোম" en="Home" />
-          </Link>
-          <Link href="/courses" className="hover:text-blue-600">
-            <TranslatedText bn="কোর্স ও সার্ভিস" en="Courses & Services" />
-          </Link>
-          <Link href="/about" className="hover:text-blue-600">
-            <TranslatedText bn="আমাদের সম্পর্কে" en="About Us" />
-          </Link>
-          <Link href="/inquiry" className="hover:text-blue-600">
-            <TranslatedText bn="ভর্তি / ইনকোয়ারি" en="Admission / Inquiry" />
-          </Link>
-          <Link href="/contact" className="hover:text-blue-600">
-            <TranslatedText bn="যোগাযোগ" en="Contact" />
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-2 justify-self-end md:order-3">
-          <div
-            aria-label={isEnglish ? "Language" : "ভাষা"}
-            className="flex rounded-lg border border-gray-200 p-0.5"
-            role="group"
+    <header
+      className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur"
+      ref={headerRef}
+    >
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="flex min-h-16 items-center justify-between gap-2 py-3">
+          <Link
+            href="/"
+            className="max-w-[130px] truncate text-sm font-bold text-gray-900 sm:max-w-[220px] sm:text-lg lg:max-w-none"
           >
+            {brandName}
+          </Link>
+
+          <nav
+            aria-label={isEnglish ? "Primary navigation" : "প্রধান নেভিগেশন"}
+            className="hidden items-center gap-5 text-sm font-medium text-gray-700 lg:flex"
+          >
+            {navigationLinks.map((item) => (
+              <Link
+                className="whitespace-nowrap hover:text-blue-600"
+                href={item.href}
+                key={item.href}
+              >
+                <TranslatedText bn={item.bn} en={item.en} />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div
+              aria-label={isEnglish ? "Language" : "ভাষা"}
+              className="flex rounded-lg border border-gray-200 p-0.5"
+              role="group"
+            >
+              <button
+                aria-pressed={language === "bn"}
+                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
+                  language === "bn"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+                onClick={() => setLanguage("bn")}
+                type="button"
+              >
+                BN
+              </button>
+              <button
+                aria-pressed={language === "en"}
+                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
+                  language === "en"
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+                onClick={() => setLanguage("en")}
+                type="button"
+              >
+                EN
+              </button>
+            </div>
             <button
-              aria-pressed={language === "bn"}
-              className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
-                language === "bn"
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`}
-              onClick={() => setLanguage("bn")}
+              aria-label={
+                theme === "dark"
+                  ? isEnglish
+                    ? "Switch to light theme"
+                    : "লাইট থিম চালু করুন"
+                  : isEnglish
+                    ? "Switch to dark theme"
+                    : "ডার্ক থিম চালু করুন"
+              }
+              className="inline-flex h-9 items-center justify-center rounded-lg border border-gray-200 px-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-100 lg:gap-1.5"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               type="button"
             >
-              BN
+              <svg
+                aria-hidden="true"
+                className="h-4 w-4 lg:hidden"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.8"
+                viewBox="0 0 24 24"
+              >
+                {theme === "dark" ? (
+                  <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
+                ) : (
+                  <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />
+                )}
+              </svg>
+              <span className="hidden lg:inline">
+                {theme === "dark" ? (
+                  <TranslatedText bn="লাইট" en="Light" />
+                ) : (
+                  <TranslatedText bn="ডার্ক" en="Dark" />
+                )}
+              </span>
             </button>
+            <Link
+              className="hidden whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-blue-700 lg:inline-flex"
+              href="/inquiry"
+            >
+              <TranslatedText bn="ইনকোয়ারি করুন" en="Make an Inquiry" />
+            </Link>
             <button
-              aria-pressed={language === "en"}
-              className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
-                language === "en"
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`}
-              onClick={() => setLanguage("en")}
+              aria-controls="mobile-navigation"
+              aria-expanded={isMobileMenuOpen}
+              aria-label={
+                isMobileMenuOpen
+                  ? isEnglish
+                    ? "Close menu"
+                    : "মেনু বন্ধ করুন"
+                  : isEnglish
+                    ? "Open menu"
+                    : "মেনু খুলুন"
+              }
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 lg:hidden"
+              onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
               type="button"
             >
-              EN
+              {isMobileMenuOpen ? (
+                <svg
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
             </button>
           </div>
-          <button
-            aria-label={
-              theme === "dark"
-                ? isEnglish
-                  ? "Switch to light theme"
-                  : "লাইট থিম চালু করুন"
-                : isEnglish
-                  ? "Switch to dark theme"
-                  : "ডার্ক থিম চালু করুন"
-            }
-            className="rounded-lg border border-gray-200 px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            type="button"
+        </div>
+
+        <div
+          className={`border-t border-gray-200 pb-4 pt-3 lg:hidden ${
+            isMobileMenuOpen ? "block" : "hidden"
+          }`}
+          id="mobile-navigation"
+        >
+          <nav
+            aria-label={isEnglish ? "Mobile navigation" : "মোবাইল নেভিগেশন"}
+            className="flex flex-col gap-1 text-sm font-medium text-gray-700"
           >
-            {theme === "dark" ? (
-              <TranslatedText bn="লাইট" en="Light" />
-            ) : (
-              <TranslatedText bn="ডার্ক" en="Dark" />
-            )}
-          </button>
-          <Link
-            href="/inquiry"
-            className="rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 sm:text-sm"
-          >
-            <TranslatedText bn="ইনকোয়ারি করুন" en="Make an Inquiry" />
-          </Link>
+            {navigationLinks.map((item) => (
+              <Link
+                className="rounded-lg px-3 py-2.5 hover:bg-gray-100 hover:text-blue-600"
+                href={item.href}
+                key={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <TranslatedText bn={item.bn} en={item.en} />
+              </Link>
+            ))}
+            <Link
+              className="mt-2 rounded-lg bg-blue-600 px-3 py-2.5 text-center font-semibold text-white hover:bg-blue-700"
+              href="/inquiry"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <TranslatedText bn="ইনকোয়ারি করুন" en="Make an Inquiry" />
+            </Link>
+          </nav>
         </div>
       </div>
     </header>
