@@ -1,28 +1,66 @@
-import Link from "next/link";
-import { getInstituteMeta } from "@/services/catalogService";
+import Link from 'next/link';
+import TranslatedText from '@/components/TranslatedText';
 
-export default async function Footer() {
-  const institute = await getInstituteMeta();
+interface FooterProps {
+  brandName: string;
+  tagline: string;
+  taglineEn?: string;
+  phone: string;
+  address: string;
+  addressEn?: string;
+}
 
+export default function Footer({
+  brandName,
+  tagline,
+  taglineEn,
+  phone,
+  address,
+  addressEn,
+}: FooterProps) {
   return (
-    <footer className="mt-16 bg-slate-950 text-slate-300">
-      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-end sm:justify-between">
+    <footer className="border-t border-gray-200 bg-gray-900 text-gray-300">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
         <div>
-          <p className="font-semibold text-white">{institute.name}</p>
-          <p className="mt-2 text-sm">{institute.address}</p>
-          <p className="mt-1 text-sm">{institute.officeHours}</p>
+          <h3 className="text-base font-bold text-white">{brandName}</h3>
+          <p className="mt-2 text-sm text-gray-400">
+            <TranslatedText bn={tagline} en={taglineEn ?? tagline} />
+          </p>
         </div>
-        <div className="flex flex-col gap-2 text-sm sm:items-end">
-          <a className="hover:text-white" href={`tel:${institute.phone}`}>
-            {institute.phone}
-          </a>
-          <a className="hover:text-white" href={`mailto:${institute.email}`}>
-            {institute.email}
-          </a>
-          <Link className="hover:text-white" href="/inquiry">
-            ইনকোয়ারি পাঠান
-          </Link>
+
+        <div>
+          <h4 className="text-sm font-semibold text-white">
+            <TranslatedText bn="কুইক লিংক" en="Quick Links" />
+          </h4>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            <li><Link href="/" className="hover:text-white"><TranslatedText bn="হোমপেজ" en="Home" /></Link></li>
+            <li><Link href="/courses" className="hover:text-white"><TranslatedText bn="কোর্স ও সার্ভিস" en="Courses & Services" /></Link></li>
+            <li><Link href="/about" className="hover:text-white"><TranslatedText bn="আমাদের সম্পর্কে" en="About Us" /></Link></li>
+            <li><Link href="/inquiry" className="hover:text-white"><TranslatedText bn="ভর্তি / ইনকোয়ারি ফর্ম" en="Admission / Inquiry Form" /></Link></li>
+            <li><Link href="/contact" className="hover:text-white"><TranslatedText bn="যোগাযোগ" en="Contact" /></Link></li>
+          </ul>
         </div>
+
+        <div>
+          <h4 className="text-sm font-semibold text-white">
+            <TranslatedText
+              bn="যোগাযোগ (ডামি তথ্য)"
+              en="Contact (Demo Information)"
+            />
+          </h4>
+          <p className="mt-2 text-sm text-gray-400">
+            <TranslatedText bn="ঠিকানা:" en="Address:" />{" "}
+            <TranslatedText bn={address} en={addressEn ?? address} />
+          </p>
+          <p className="mt-1 text-sm text-gray-400">
+            <TranslatedText bn="ফোন:" en="Phone:" /> {phone}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-gray-800 py-4 text-center text-xs text-gray-500">
+        © {brandName}.{" "}
+        <TranslatedText bn="সর্বস্বত্ব সংরক্ষিত।" en="All rights reserved." />
       </div>
     </footer>
   );

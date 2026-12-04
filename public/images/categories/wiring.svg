@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Electrical wiring placeholder</title>
+  <desc id="desc">Illustration of a house wiring board, cable paths and a circuit breaker.</desc>
+  <defs>
+    <linearGradient id="wiring-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" rx="32" fill="url(#wiring-bg)"/>
+  <circle cx="812" cy="112" r="74" fill="#a7f3d0" opacity=".65"/>
+  <rect x="180" y="105" width="600" height="430" rx="24" fill="#fff" opacity=".94"/>
+  <path d="M280 300l200-150 200 150v165H280z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M350 455V337h90v118M520 455V337h90v118" fill="#dbeafe" stroke="#93c5fd" stroke-width="9"/>
+  <path d="M480 185v65h-90v60M480 250h115v60M480 250v115h-90v55M480 365h115v55" fill="none" stroke="#059669" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+  <circle cx="480" cy="250" r="16" fill="#10b981"/>
+  <circle cx="390" cy="310" r="13" fill="#2563eb"/>
+  <circle cx="595" cy="310" r="13" fill="#2563eb"/>
+  <circle cx="390" cy="420" r="13" fill="#f59e0b"/>
+  <circle cx="595" cy="420" r="13" fill="#f59e0b"/>
+  <rect x="682" y="190" width="54" height="112" rx="10" fill="#0f172a"/>
+  <rect x="696" y="208" width="26" height="38" rx="6" fill="#34d399"/>
+  <path d="M709 253v27" stroke="#e2e8f0" stroke-linecap="round" stroke-width="7"/>
+  <path d="M230 520h500" stroke="#cbd5e1" stroke-linecap="round" stroke-width="12"/>
+</svg>

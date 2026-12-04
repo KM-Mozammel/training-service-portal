@@ -14,6 +14,8 @@ export interface CategoryItem {
   slug: string;
   title: string;
   shortDescription: string;
+  imageUrl: string;
+  imageAlt: string;
   targetAudienceDummy: string;
   batchOrAvailabilityDummy: string;
   instructorDummy: string;

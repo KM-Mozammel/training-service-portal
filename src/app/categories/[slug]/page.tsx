@@ -1,112 +1,199 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import {
   getAllCategories,
   getCategoryBySlug,
-} from "@/services/catalogService";
+  getInstituteMeta,
+} from '@/services/catalogService';
+import { getEnglishCategory } from '@/data/catalogTranslations';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import InquiryForm from '@/components/InquiryForm';
+import ImagePlaceholder from '@/components/ImagePlaceholder';
+import LocalizedMetadata from '@/components/LocalizedMetadata';
+import TranslatedText from '@/components/TranslatedText';
+
+interface CategoryPageProps {
+  params: Promise<{ slug: string }>;
+}
 
 export async function generateStaticParams() {
   const categories = await getAllCategories();
   return categories.map((category) => ({ slug: category.slug }));
 }
 
-export default async function CategoryPage({
+export async function generateMetadata({
   params,
-}: PageProps<"/categories/[slug]">) {
+}: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
+  const meta = await getInstituteMeta();
+
+  if (!category) {
+    return { title: `ক্যাটাগরি পাওয়া যায়নি | ${meta.name}` };
+  }
+
+  const title = `${category.title} | ${meta.name}`;
+
+  return {
+    title,
+    description: category.shortDescription,
+    openGraph: {
+      title,
+      description: category.shortDescription,
+      siteName: meta.name,
+      type: 'website',
+    },
+  };
+}
+
+export default async function CategoryDetailPage({
+  params,
+}: CategoryPageProps) {
+  const { slug } = await params;
+  const [category, allCategories, meta] = await Promise.all([
+    getCategoryBySlug(slug),
+    getAllCategories(),
+    getInstituteMeta(),
+  ]);
 
   if (!category) {
     notFound();
   }
 
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-      <Link
-        className="font-semibold text-emerald-800 hover:text-emerald-600"
-        href="/#categories"
-      >
-        ← সব ক্যাটাগরি
-      </Link>
-      <div className="mt-8 max-w-3xl">
-        <p className="font-semibold text-emerald-800">
-          {category.subTopics.length}টি কোর্স/সার্ভিস
-        </p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
-          {category.title}
-        </h1>
-        <p className="mt-5 leading-8 text-slate-600">
-          {category.shortDescription}
-        </p>
-      </div>
+  const english = getEnglishCategory(category);
+  const pageTitle = `${category.title} | ${meta.name}`;
+  const englishTitle = `${english.title} | ${meta.name}`;
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-[2fr_1fr]">
-        <div className="grid gap-4">
-          {category.subTopics.map((topic) => (
-            <article
-              className="rounded-2xl border border-slate-200 bg-white p-6"
-              key={topic.id}
-            >
-              <h2 className="text-xl font-bold text-slate-950">
-                {topic.title}
-              </h2>
-              <p className="mt-3 leading-7 text-slate-600">
-                {topic.summaryDummy}
-              </p>
-              <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="font-semibold text-slate-800">সময়কাল</dt>
-                  <dd className="mt-1 text-slate-600">{topic.durationDummy}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-800">ফি</dt>
-                  <dd className="mt-1 text-slate-600">{topic.feeDummy}</dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="font-semibold text-slate-800">
-                    প্রশিক্ষণ/সার্ভিস
-                  </dt>
-                  <dd className="mt-1 text-slate-600">
-                    {topic.offeringType === "both"
-                      ? "প্রশিক্ষণ ও সার্ভিস"
-                      : topic.offeringType === "training"
-                        ? "প্রশিক্ষণ"
-                        : "সার্ভিস"}
-                  </dd>
-                </div>
-              </dl>
-            </article>
-          ))}
+  return (
+    <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+      <LocalizedMetadata
+        bnTitle={pageTitle}
+        enTitle={englishTitle}
+        bnDescription={category.shortDescription}
+        enDescription={english.shortDescription}
+      />
+      <Navbar brandName={meta.name} />
+
+      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12">
+        <div className="mb-6">
+          <Link href="/" className="text-sm font-medium text-blue-600 hover:underline">
+            <TranslatedText
+              bn="← হোমপেজে ফিরে যান"
+              en="← Back to Home"
+            />
+          </Link>
         </div>
 
-        <aside className="h-fit rounded-2xl bg-slate-100 p-6">
-          <h2 className="text-lg font-bold text-slate-950">আরও তথ্য</h2>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            কাদের জন্য
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.targetAudienceDummy}
-          </p>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            ব্যাচ/প্রাপ্যতা
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.batchOrAvailabilityDummy}
-          </p>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            প্রশিক্ষক
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.instructorDummy}
-          </p>
-          <Link
-            className="mt-6 inline-flex rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-700"
-            href="/inquiry"
-          >
-            এই বিষয়ে ইনকোয়ারি করুন
-          </Link>
-        </aside>
-      </div>
-    </section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-8 lg:col-span-7">
+            <div className="site-hero rounded-xl p-6 shadow-xl shadow-slate-900/10">
+              <div className="mb-5">
+                <ImagePlaceholder
+                  label={category.title}
+                  labelEn={english.title}
+                  imageSrc={category.imageUrl}
+                  aspectRatio="wide"
+                />
+              </div>
+              <h1 className="text-2xl font-extrabold text-white sm:text-3xl">
+                <TranslatedText bn={category.title} en={english.title} />
+              </h1>
+              <p className="mt-3 text-base text-slate-300">
+                <TranslatedText
+                  bn={category.shortDescription}
+                  en={english.shortDescription}
+                />
+              </p>
+
+              <div className="mt-6 grid gap-3 rounded-lg bg-gray-50 p-4 text-xs text-gray-700 sm:grid-cols-2">
+                <div>
+                  <span className="font-semibold block text-gray-900">
+                    <TranslatedText
+                      bn="টার্গেট অডিয়েন্স:"
+                      en="Target Audience:"
+                    />
+                  </span>
+                  <TranslatedText
+                    bn={category.targetAudienceDummy}
+                    en={english.targetAudience}
+                  />
+                </div>
+                <div>
+                  <span className="font-semibold block text-gray-900">
+                    <TranslatedText
+                      bn="ব্যাচ / প্রাপ্যতা:"
+                      en="Batch / Availability:"
+                    />
+                  </span>
+                  <TranslatedText
+                    bn={category.batchOrAvailabilityDummy}
+                    en={english.availability}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-gray-900">
+                <TranslatedText
+                  bn="অন্তর্ভুক্ত বিষয়সমূহ (Topics Covered)"
+                  en="Services & Topics"
+                />
+              </h2>
+
+              <div className="mt-4 divide-y divide-gray-100">
+                {category.subTopics.map((topic) => (
+                  <div key={topic.id} className="py-4 first:pt-0 last:pb-0">
+                    <h3 className="text-base font-semibold text-gray-900">
+                      <TranslatedText
+                        bn={topic.title}
+                        en={english.subTopics[topic.id]?.title ?? topic.title}
+                      />
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600">
+                      <TranslatedText
+                        bn={topic.summaryDummy}
+                        en={
+                          english.subTopics[topic.id]?.summary ??
+                          topic.summaryDummy
+                        }
+                      />
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-4 text-xs text-gray-500">
+                      <span>
+                        <TranslatedText bn="সময়কাল:" en="Duration:" />{" "}
+                        {topic.durationDummy}
+                      </span>
+                      <span>
+                        <TranslatedText bn="ফি/চার্জ:" en="Fee/Charge:" />{" "}
+                        {topic.feeDummy}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <InquiryForm
+              categories={allCategories}
+              defaultCategorySlug={category.slug}
+            />
+          </div>
+        </div>
+      </main>
+
+      <Footer
+        brandName={meta.name}
+        tagline={meta.tagline}
+        taglineEn={meta.taglineEn}
+        phone={meta.phone}
+        address={meta.address}
+        addressEn={meta.addressEn}
+      />
+    </div>
   );
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Technical training lab placeholder</title>
+  <desc id="desc">Illustration of a modern technical training lab with electrical equipment.</desc>
+  <defs>
+    <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfdf5"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="hero-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#164e63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="40" fill="url(#hero-bg)"/>
+  <circle cx="1020" cy="120" r="165" fill="#a7f3d0" opacity=".55"/>
+  <circle cx="185" cy="610" r="145" fill="#bfdbfe" opacity=".55"/>
+  <path d="M70 470h180l55-70h130" fill="none" stroke="#34d399" stroke-linecap="round" stroke-width="8" opacity=".65"/>
+  <path d="M780 145h115l45 55h170" fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-width="8" opacity=".6"/>
+  <rect x="235" y="130" width="730" height="460" rx="30" fill="#fff" opacity=".92"/>
+  <rect x="285" y="180" width="630" height="305" rx="20" fill="#f1f5f9"/>
+  <rect x="325" y="220" width="240" height="225" rx="16" fill="url(#hero-panel)"/>
+  <path d="M445 253l-54 93h45l-20 67 82-105h-48l28-55z" fill="#a7f3d0"/>
+  <rect x="600" y="220" width="275" height="100" rx="16" fill="#d1fae5"/>
+  <path d="M630 277h48l28-34 34 52 31-35h72" fill="none" stroke="#059669" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <rect x="600" y="345" width="130" height="100" rx="14" fill="#dbeafe"/>
+  <rect x="745" y="345" width="130" height="100" rx="14" fill="#e0f2fe"/>
+  <circle cx="665" cy="395" r="22" fill="#2563eb"/>
+  <path d="M650 395h30M665 380v30" stroke="#fff" stroke-linecap="round" stroke-width="6"/>
+  <path d="M775 405l20-25 20 25 20-25" fill="none" stroke="#0e7490" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+  <rect x="330" y="515" width="540" height="18" rx="9" fill="#cbd5e1"/>
+  <rect x="390" y="555" width="420" height="14" rx="7" fill="#e2e8f0"/>
+</svg>
