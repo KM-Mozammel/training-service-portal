@@ -1,7 +1,7 @@
 import type { CategoryItem } from "@/types/catalog";
 
 export const INSTITUTE_META_DUMMY = {
-  name: "[Institute Name Placeholder]",
+  name: "Reverse Engineering Tech",
   tagline: "প্র্যাকটিক্যাল ইলেকট্রিক্যাল ট্রেনিং ও টেকনিক্যাল সার্ভিস সেন্টার",
   phone: "+880 1XXX-XXXXXX",
   whatsapp: "8801XXXXXXXXX",

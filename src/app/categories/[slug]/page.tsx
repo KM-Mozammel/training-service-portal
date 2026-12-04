@@ -1,112 +1,122 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import {
   getAllCategories,
   getCategoryBySlug,
-} from "@/services/catalogService";
+  getInstituteMeta,
+} from '@/services/catalogService';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import InquiryForm from '@/components/InquiryForm';
 
-export async function generateStaticParams() {
-  const categories = await getAllCategories();
-  return categories.map((category) => ({ slug: category.slug }));
+interface CategoryPageProps {
+  params: Promise<{ slug: string }>;
 }
 
-export default async function CategoryPage({
+export async function generateMetadata({
   params,
-}: PageProps<"/categories/[slug]">) {
+}: CategoryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
+  const meta = await getInstituteMeta();
+
+  if (!category) {
+    return { title: `ক্যাটাগরি পাওয়া যায়নি | ${meta.name}` };
+  }
+
+  return {
+    title: `${category.title} | ${meta.name}`,
+    description: category.shortDescription,
+  };
+}
+
+export default async function CategoryDetailPage({
+  params,
+}: CategoryPageProps) {
+  const { slug } = await params;
+  const [category, allCategories, meta] = await Promise.all([
+    getCategoryBySlug(slug),
+    getAllCategories(),
+    getInstituteMeta(),
+  ]);
 
   if (!category) {
     notFound();
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-      <Link
-        className="font-semibold text-emerald-800 hover:text-emerald-600"
-        href="/#categories"
-      >
-        ← সব ক্যাটাগরি
-      </Link>
-      <div className="mt-8 max-w-3xl">
-        <p className="font-semibold text-emerald-800">
-          {category.subTopics.length}টি কোর্স/সার্ভিস
-        </p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
-          {category.title}
-        </h1>
-        <p className="mt-5 leading-8 text-slate-600">
-          {category.shortDescription}
-        </p>
-      </div>
+    <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+      <Navbar brandName={meta.name} />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-[2fr_1fr]">
-        <div className="grid gap-4">
-          {category.subTopics.map((topic) => (
-            <article
-              className="rounded-2xl border border-slate-200 bg-white p-6"
-              key={topic.id}
-            >
-              <h2 className="text-xl font-bold text-slate-950">
-                {topic.title}
-              </h2>
-              <p className="mt-3 leading-7 text-slate-600">
-                {topic.summaryDummy}
-              </p>
-              <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="font-semibold text-slate-800">সময়কাল</dt>
-                  <dd className="mt-1 text-slate-600">{topic.durationDummy}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-800">ফি</dt>
-                  <dd className="mt-1 text-slate-600">{topic.feeDummy}</dd>
-                </div>
-                <div className="sm:col-span-2">
-                  <dt className="font-semibold text-slate-800">
-                    প্রশিক্ষণ/সার্ভিস
-                  </dt>
-                  <dd className="mt-1 text-slate-600">
-                    {topic.offeringType === "both"
-                      ? "প্রশিক্ষণ ও সার্ভিস"
-                      : topic.offeringType === "training"
-                        ? "প্রশিক্ষণ"
-                        : "সার্ভিস"}
-                  </dd>
-                </div>
-              </dl>
-            </article>
-          ))}
+      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12">
+        <div className="mb-6">
+          <Link href="/" className="text-sm font-medium text-blue-600 hover:underline">
+            ← হোমপেজে ফিরে যান
+          </Link>
         </div>
 
-        <aside className="h-fit rounded-2xl bg-slate-100 p-6">
-          <h2 className="text-lg font-bold text-slate-950">আরও তথ্য</h2>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            কাদের জন্য
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.targetAudienceDummy}
-          </p>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            ব্যাচ/প্রাপ্যতা
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.batchOrAvailabilityDummy}
-          </p>
-          <p className="mt-4 text-sm font-semibold text-slate-800">
-            প্রশিক্ষক
-          </p>
-          <p className="mt-1 leading-7 text-slate-600">
-            {category.instructorDummy}
-          </p>
-          <Link
-            className="mt-6 inline-flex rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-700"
-            href="/inquiry"
-          >
-            এই বিষয়ে ইনকোয়ারি করুন
-          </Link>
-        </aside>
-      </div>
-    </section>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-8 lg:col-span-7">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h1 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">
+                {category.title}
+              </h1>
+              <p className="mt-3 text-base text-gray-600">
+                {category.shortDescription}
+              </p>
+
+              <div className="mt-6 grid gap-3 rounded-lg bg-gray-50 p-4 text-xs text-gray-700 sm:grid-cols-2">
+                <div>
+                  <span className="font-semibold block text-gray-900">টার্গেট অডিয়েন্স:</span>
+                  {category.targetAudienceDummy}
+                </div>
+                <div>
+                  <span className="font-semibold block text-gray-900">ব্যাচ / প্রাপ্যতা:</span>
+                  {category.batchOrAvailabilityDummy}
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h2 className="text-xl font-bold text-gray-900">
+                অন্তর্ভুক্ত বিষয়সমূহ (Topics Covered)
+              </h2>
+
+              <div className="mt-4 divide-y divide-gray-100">
+                {category.subTopics.map((topic) => (
+                  <div key={topic.id} className="py-4 first:pt-0 last:pb-0">
+                    <h3 className="text-base font-semibold text-gray-900">
+                      {topic.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600">
+                      {topic.summaryDummy}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-4 text-xs text-gray-500">
+                      <span>সময়কাল: {topic.durationDummy}</span>
+                      <span>ফি/চার্জ: {topic.feeDummy}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <InquiryForm
+              categories={allCategories}
+              defaultCategorySlug={category.slug}
+            />
+          </div>
+        </div>
+      </main>
+
+      <Footer
+        brandName={meta.name}
+        tagline={meta.tagline}
+        phone={meta.phone}
+        address={meta.address}
+      />
+    </div>
   );
 }
