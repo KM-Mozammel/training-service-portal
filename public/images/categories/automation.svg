@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Industrial automation placeholder</title>
+  <desc id="desc">Illustration of an industrial control panel with sensors and a robotic arm.</desc>
+  <defs>
+    <linearGradient id="automation-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#ccfbf1"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" rx="32" fill="url(#automation-bg)"/>
+  <circle cx="150" cy="135" r="82" fill="#bfdbfe" opacity=".7"/>
+  <rect x="145" y="125" width="670" height="400" rx="24" fill="#fff" opacity=".94"/>
+  <rect x="195" y="175" width="290" height="300" rx="18" fill="#0f172a"/>
+  <rect x="220" y="205" width="240" height="115" rx="12" fill="#cffafe"/>
+  <path d="M244 280h48l30-43 38 55 31-38h44" fill="none" stroke="#0891b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  <circle cx="250" cy="365" r="20" fill="#34d399"/>
+  <circle cx="322" cy="365" r="20" fill="#60a5fa"/>
+  <circle cx="394" cy="365" r="20" fill="#fbbf24"/>
+  <rect x="222" y="410" width="236" height="32" rx="10" fill="#334155"/>
+  <path d="M580 425h115v-74l-66-53-49 57z" fill="#dbeafe" stroke="#93c5fd" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="628" cy="423" r="33" fill="#0f766e"/>
+  <path d="M628 390l40-91 63-41" fill="none" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"/>
+  <circle cx="669" cy="299" r="20" fill="#34d399" stroke="#fff" stroke-width="8"/>
+  <circle cx="731" cy="258" r="18" fill="#2563eb" stroke="#fff" stroke-width="8"/>
+  <path d="M731 258l37-21m-37 21 5 38" stroke="#2563eb" stroke-linecap="round" stroke-width="12"/>
+  <path d="M555 476h230" stroke="#cbd5e1" stroke-linecap="round" stroke-width="12"/>
+</svg>
