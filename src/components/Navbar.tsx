@@ -70,7 +70,7 @@ export default function Navbar({ brandName }: NavbarProps) {
         <div className="flex min-h-16 items-center justify-between gap-2 py-3">
           <Link
             href="/"
-            className="max-w-[130px] truncate text-sm font-bold text-gray-900 sm:max-w-[220px] sm:text-lg lg:max-w-none"
+            className="max-w-[130px] whitespace-nowrap text-sm font-bold text-gray-900 sm:max-w-[220px] sm:text-lg lg:max-w-none"
           >
             {brandName}
           </Link>
