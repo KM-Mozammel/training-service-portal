@@ -1,69 +1,76 @@
-import Image from "next/image";
+import Link from "next/link";
+import CategoryCard from "@/components/CategoryCard";
+import {
+  getAllCategories,
+  getInstituteMeta,
+} from "@/services/catalogService";
 
-export default function Home() {
+export default async function Home() {
+  const [institute, categories] = await Promise.all([
+    getInstituteMeta(),
+    getAllCategories(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="bg-slate-950 text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-28 lg:grid-cols-[1.4fr_0.6fr] lg:items-center">
+          <div>
+            <p className="font-semibold text-emerald-300">
+              হাতে-কলমে শেখা, বাস্তব দক্ষতা
+            </p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
+              {institute.tagline}
+            </h1>
+            <p className="mt-6 max-w-2xl leading-8 text-slate-300">
+              {institute.aboutSummary}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                className="rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-400"
+                href="#categories"
+              >
+                কোর্স ও সার্ভিস দেখুন
+              </Link>
+              <Link
+                className="rounded-lg border border-slate-500 px-5 py-3 font-semibold text-white hover:bg-slate-800"
+                href="/inquiry"
+              >
+                ইনকোয়ারি করুন
+              </Link>
+            </div>
+          </div>
+          <aside className="rounded-2xl border border-slate-700 bg-slate-900 p-6">
+            <p className="text-sm font-semibold text-emerald-300">
+              যোগাযোগের তথ্য
+            </p>
+            <p className="mt-4 font-semibold">{institute.phone}</p>
+            <p className="mt-2 text-slate-300">{institute.email}</p>
+            <p className="mt-4 leading-7 text-slate-400">{institute.address}</p>
+          </aside>
+        </div>
+      </section>
+
+      <section
+        className="mx-auto max-w-6xl px-5 py-16 sm:py-20"
+        id="categories"
+      >
+        <div className="mb-8 max-w-2xl">
+          <p className="font-semibold text-emerald-800">আমাদের বিষয়সমূহ</p>
+          <h2 className="mt-2 text-3xl font-bold text-slate-950">
+            প্রশিক্ষণ ও টেকনিক্যাল সার্ভিস
+          </h2>
+          <p className="mt-3 leading-7 text-slate-600">
+            আপনার প্রয়োজন অনুযায়ী ক্যাটাগরি বেছে নিয়ে কোর্স, সার্ভিস ও বিস্তারিত
+            তথ্য দেখুন।
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="grid gap-5 md:grid-cols-2">
+          {categories.map((category) => (
+            <CategoryCard category={category} key={category.id} />
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
