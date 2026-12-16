@@ -20,7 +20,7 @@ const englishCategories: Record<string, EnglishCategory> = {
     shortDescription:
       "Practical training in house wiring, backup power, electrical drawings, load calculations, and equipment selection.",
     targetAudience: "[Demo: Diploma/BSc students, technicians, and beginners]",
-    availability: "[Demo: Next batch soon / service on request]",
+    availability: "প্রতি মাসের ১ তারিখ / service on request",
     instructor: "[Demo: Instructor name and experience]",
     subTopics: {
       "sub-1-1": { title: "House Wiring" },

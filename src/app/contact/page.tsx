@@ -72,12 +72,22 @@ export default async function ContactPage() {
                   <TranslatedText bn="ফোন" en="Phone" />
                 </p>
                 {hasPhone ? (
-                  <a
-                    className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
-                    href={`tel:${institute.phone.replace(/[^\d+]/g, "")}`}
-                  >
-                    {institute.phone}
-                  </a>
+                  <span>
+
+                    <a
+                      className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
+                      href={`tel:${institute.phone.replace(/[^\d+]/g, "")}`}
+                    >
+                      {institute.phone}
+                    </a>
+
+                    <a
+                      className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
+                      href="tel:+8801745169761"
+                    >
+                      +880 1745-169761
+                    </a>
+                  </span>
                 ) : (
                   <p className="mt-2 font-semibold text-gray-900">
                     {institute.phone} (
@@ -88,17 +98,25 @@ export default async function ContactPage() {
               <div className="rounded-xl bg-gray-50 p-4">
                 <p className="text-sm font-semibold text-gray-500">WhatsApp</p>
                 {hasWhatsApp ? (
-                  <a
-                    className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
-                    href={`https://wa.me/${whatsappDigits}`}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <TranslatedText
-                      bn="WhatsApp-এ মেসেজ দিন"
-                      en="Message on WhatsApp"
-                    />
-                  </a>
+                  <span>
+                    <a
+                      className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
+                      href={`https://wa.me/${whatsappDigits}`}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      +{whatsappDigits}
+                    </a>
+
+                    <a
+                      className="mt-2 inline-block font-semibold text-blue-700 hover:underline"
+                      href="https://wa.me/8801745169761"
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      +8801745169761
+                    </a>
+                  </span>
                 ) : (
                   <p className="mt-2 font-semibold text-gray-900">
                     {institute.whatsapp} (

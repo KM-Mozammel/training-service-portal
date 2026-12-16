@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSitePreferences } from "@/components/SitePreferencesProvider";
 import TranslatedText from "@/components/TranslatedText";
-
+import Image from "next/image";
 interface NavbarProps {
   brandName: string;
 }
@@ -70,9 +70,20 @@ export default function Navbar({ brandName }: NavbarProps) {
         <div className="flex min-h-16 items-center justify-between gap-2 py-3">
           <Link
             href="/"
-            className="max-w-[130px] whitespace-nowrap text-sm font-bold text-gray-900 sm:max-w-[220px] sm:text-lg lg:max-w-none"
+            className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none sm:gap-3"
           >
-            {brandName}
+            <Image
+              src="/logo.jpeg"
+              alt={`${brandName} Logo`}
+              width={48}
+              height={48}
+              priority
+              className="h-10 w-10 shrink-0 rounded-md object-contain"
+            />
+
+            <span className="min-w-0 max-w-[180px] whitespace-normal break-words text-sm font-bold leading-tight text-gray-900 sm:max-w-[220px] sm:text-lg lg:max-w-none">
+              {brandName}
+            </span>
           </Link>
 
           <nav
@@ -98,11 +109,10 @@ export default function Navbar({ brandName }: NavbarProps) {
             >
               <button
                 aria-pressed={language === "bn"}
-                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
-                  language === "bn"
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-700 hover:bg-gray-100"
-                }`}
+                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${language === "bn"
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
+                  }`}
                 onClick={() => setLanguage("bn")}
                 type="button"
               >
@@ -110,11 +120,10 @@ export default function Navbar({ brandName }: NavbarProps) {
               </button>
               <button
                 aria-pressed={language === "en"}
-                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${
-                  language === "en"
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-700 hover:bg-gray-100"
-                }`}
+                className={`rounded-md px-2 py-1.5 text-xs font-semibold ${language === "en"
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
+                  }`}
                 onClick={() => setLanguage("en")}
                 type="button"
               >
@@ -213,9 +222,8 @@ export default function Navbar({ brandName }: NavbarProps) {
         </div>
 
         <div
-          className={`border-t border-gray-200 pb-4 pt-3 lg:hidden ${
-            isMobileMenuOpen ? "block" : "hidden"
-          }`}
+          className={`border-t border-gray-200 pb-4 pt-3 lg:hidden ${isMobileMenuOpen ? "block" : "hidden"
+            }`}
           id="mobile-navigation"
         >
           <nav
