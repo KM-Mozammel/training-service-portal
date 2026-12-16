@@ -77,10 +77,37 @@ export default async function HomePage() {
               <ImagePlaceholder
                 label={meta.heroImageAlt}
                 labelEn={meta.heroImageAltEn}
-                imageSrc={meta.heroImageDummy}
+                imageSrc="/images/hero.jpeg"
                 aspectRatio="video"
               />
             </div>
+          </div>
+        </section>
+
+        {/* Slogan Marquee Section */}
+        <section className="overflow-hidden border-y border-gray-200 bg-gray-50 py-4 dark:border-slate-700 dark:bg-slate-900">
+          <div className="animate-marquee flex w-max items-center gap-12 whitespace-nowrap">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="flex items-center gap-12">
+                <p className="text-base font-bold tracking-wide text-slate-800 dark:text-white sm:text-xl">
+                  <TranslatedText
+                    bn="কারিগরি শিক্ষা নিলে বিশ্ব জুড়ে কর্ম মিলে।"
+                    en="Technical education creates opportunities worldwide."
+                  />
+                </p>
+
+                <span className="text-emerald-600 dark:text-emerald-400">✦</span>
+
+                <p className="text-base font-bold tracking-wide text-emerald-700 dark:text-emerald-300 sm:text-xl">
+                  <TranslatedText
+                    bn="দক্ষ জনবল তৈরি আমাদের মূল উদ্দেশ্য।"
+                    en="Developing skilled manpower is our primary goal."
+                  />
+                </p>
+
+                <span className="text-emerald-600 dark:text-emerald-400">✦</span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -92,7 +119,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-2 text-sm text-gray-600 sm:text-base">
               <TranslatedText
-                bn="ইলেকট্রিক্যাল ওয়্যারিং, অটোমেশন, সিকিউরিটি, অ্যাপ্লায়েন্স ও মেডিক্যাল মেশিনারিজের ট্রেনিং ও সার্ভিস।"
+                bn="ইলেকট্রিক্যাল ওয়্যারিং, অ্যাডভান্স মোটর কন্ট্রোলিং, ইন্ডাস্ট্রিয়াল অটোমেশন, সিকিউরিটি, অ্যাপ্লায়েন্স ও মেডিক্যাল মেশিনারিজের ট্রেনিং ও সার্ভিস।"
                 en="Training and services in electrical wiring, automation, security, appliances, and medical equipment."
               />
             </p>
@@ -122,11 +149,8 @@ export default async function HomePage() {
                 <TranslatedText bn="ব্যাচ তথ্য:" en="Batch information:" />{" "}
                 {categories[0] && (
                   <TranslatedText
-                    bn={categories[0].batchOrAvailabilityDummy}
-                    en={
-                      firstCategoryEnglish?.availability ??
-                      categories[0].batchOrAvailabilityDummy
-                    }
+                    bn={"প্রতি মাসের ১ তারিখ।"}
+                    en={"1st day of every month"}
                   />
                 )}
               </p>
@@ -170,11 +194,23 @@ export default async function HomePage() {
                 />
               </p>
               <div className="mt-6 space-y-2 rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-700">
-                <p><strong><TranslatedText bn="ফোন:" en="Phone:" /></strong> {meta.phone}</p>
+                <p><strong><TranslatedText bn="ট্রেইনিং:" en="Phone:" /></strong> {meta.phone}</p>
+                <p><strong><TranslatedText bn="সার্ভিস:" en="Phone:" /></strong> +880 1745-169761</p>
                 <p>
                   <strong><TranslatedText bn="ঠিকানা:" en="Address:" /></strong>{" "}
                   <TranslatedText bn={meta.address} en={meta.addressEn} />
                 </p>
+              </div>
+              {/* Embedded Map */}
+              <div className="mt-6 h-72 w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-100 shadow-xs">
+                <iframe
+                  title="Google Maps Location - Omar Shahjahan Tower, Uttara"
+                  src="https://maps.google.com/maps?q=Omar+Shahjahan+Tower,+Azampur+Kachabazar,+Uttara,+Dhaka+1230&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
             </div>
 

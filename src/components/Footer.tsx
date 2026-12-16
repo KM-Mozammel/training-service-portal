@@ -44,8 +44,8 @@ export default function Footer({
         <div>
           <h4 className="text-sm font-semibold text-white">
             <TranslatedText
-              bn="যোগাযোগ (ডামি তথ্য)"
-              en="Contact (Demo Information)"
+              bn="যোগাযোগ"
+              en="Contact"
             />
           </h4>
           <p className="mt-2 text-sm text-gray-400">
